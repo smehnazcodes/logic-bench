@@ -18,6 +18,14 @@ The searchable parts library includes pin tables for the ICs used in the presets
 
 ![Logic Bench parts library with the CD4511B pinout expanded](docs/screenshots/parts-library.png)
 
+## Multisim project files
+
+Download these files and open them in NI Multisim 14.
+
+- [Project 01 circuit](examples/multisim/Project_01-1.ms14?raw=true)
+- [Project 01 — 512 combination tests](examples/multisim/Project_01_512%20combination%20Tests.ms14?raw=true)
+
+
 ## Project layout
 
 | Path | Purpose |
