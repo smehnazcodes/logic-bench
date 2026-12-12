@@ -1,6 +1,8 @@
 # Logic Bench
 
-Logic Bench is a browser-based circuit simulator and wiring diagram generator. Explore the adder/subtractor, ALU, or controller presets, trace connections, and export diagrams as PNG, SVG, or JSON.
+Logic Bench is a browser-based digital logic simulator and wiring diagram generator for students building breadboard circuits. It displays circuits across two virtual breadboards so you can test inputs and follow signals before wiring the physical components.
+
+Start with the 4-bit adder/subtractor, 2-bit ALU, or controller and datapath preset, or paste an assignment pinout to generate your own circuit. Toggle switches to see outputs update, click a wire or resistor to trace its connection, and look up IC pins in the searchable parts library. Export diagrams as PNG or SVG, or save an editable JSON file to reopen later.
 
 ## Screenshots
 
