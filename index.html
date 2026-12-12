@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build digital circuits, test live signals, and trace pin-level wiring with Logic Bench.">
+<title>Logic Bench — Dual Breadboard Simulator</title>
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<header><div class="top">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">⌁</span>Logic Bench</a>
+<nav aria-label="Main navigation"><a href="#workbench">Workbench</a><a href="#guide">Guide</a><a href="#parts">Parts</a></nav>
+</div></header>
+<section class="hero wrap" id="top" aria-labelledby="intro-title">
+<div><p class="kicker">Digital logic workbench</p><h1 id="intro-title">Logic Bench</h1>
+<p class="hero-copy">Build digital circuits, test them with live inputs, and trace every connection before wiring your breadboard.</p>
+<div class="hero-actions"><a class="primary" href="#workbench">Open simulator</a><a class="text-link" href="#parts">Browse parts</a></div></div>
+<div class="circuit-art" aria-hidden="true">
+<img class="art-traces" src="./assets/chip-traces.svg" alt="">
+<div class="art-chip"><b>74HC283</b><span>4-BIT ADDER</span></div>
+<span class="art-note">INPUT · A / B</span><span class="art-note">OUTPUT · SUM</span>
+</div>
+</section>
+<main>
+<section id="workbench" aria-labelledby="workbench-title">
+<div class="section-head"><h2 id="workbench-title">Workbench</h2>
+<label for="preset">Circuit preset <select id="preset">
+<option value="adder">4-bit adder / subtractor</option>
+<option value="alu">2-bit ALU</option>
+<option value="hlsm">HLSM controller + datapath</option>
+<option value="custom" disabled>Custom assignment</option>
+</select></label></div>
+<div class="workspace">
+<section class="frame" aria-label="Wiring diagram">
+<div class="bar"><strong id="diagramTitle">Schematic</strong><div class="actions">
+<button id="wireMode" aria-pressed="false">Wire</button><button id="moveMode" aria-pressed="false">Move</button><button id="reset">Reset circuit</button>
+</div></div>
+<div class="surface"><svg id="diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 716" role="group" aria-label="Interactive dual breadboard"></svg></div>
+<div class="bar"><span class="legend"><i class="swatch"></i>Bright HIGH · Dim LOW · Dashed floating</span><div class="actions">
+<button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomReset" aria-label="Reset zoom">100%</button><button id="zoomIn" aria-label="Zoom in">+</button>
+<button data-export="png">PNG</button><button data-export="svg">SVG</button><button data-export="json">JSON</button>
+</div></div>
+</section>
+<aside aria-label="Circuit controls">
+<section class="panel"><h3>Live signals</h3><div id="metrics" class="metrics" aria-live="polite"></div><p id="simNote"></p><button id="clock" hidden>Pulse clock</button></section>
+<section class="panel"><h3>Wiring tools</h3>
+<label>Jumper color <select id="color"><option value="cyan">Cyan</option><option value="violet">Violet</option><option value="amber">Amber</option><option value="green">Green</option><option value="rose">Rose</option><option value="blue">Blue</option><option value="red">Red</option></select></label>
+<p id="modeStatus" role="status"></p><p id="traceStatus" role="status" hidden></p>
+</section>
+<section class="panel"><h3>Custom generator</h3>
+<label for="spec" class="muted">Paste an assignment or exported JSON</label>
+<textarea id="spec" spellcheck="false" placeholder="Assignment: My circuit&#10;1. Switches (Inputs):&#10;   - X (pull-down)&#10;2. IC1: SN74HC04&#10;   - Pin 1 (1A) &lt;- X&#10;   - Pin 2 (1Y) -&gt; Result LED"></textarea>
+<div class="actions"><button class="primary" id="build">Build diagram</button><button id="example">Load example</button><button id="importFile">Import JSON</button><input type="file" id="jsonFile" accept=".json,application/json" hidden></div>
+<p id="editorStatus" role="status"></p>
+<details><summary>Supported formats</summary><pre id="syntax"></pre></details>
+</section>
+</aside>
+</div>
+</section>
+<section class="guide" id="guide" aria-labelledby="guide-title"><h2 id="guide-title">Quick start</h2>
+<div class="guide-grid">
+<article><h3>Test a circuit</h3><p>Choose a preset and click its switches. The Live signals panel shows how the outputs change.</p></article>
+<article><h3>Trace a connection</h3><p>Hover over a pin, wire, or resistor. Click to hold the highlight and press Esc to clear it.</p></article>
+<article><h3>Build your own</h3><p>Paste an assignment and select Build diagram. Use Wire to edit jumpers and Move to reposition components.</p></article>
+</div></section>
+<section class="reference" id="parts" aria-labelledby="parts-title">
+<div class="section-head"><h2 id="parts-title">Parts &amp; pinouts</h2><input type="search" id="partSearch" aria-label="Filter parts by name or function" placeholder="Filter parts"></div>
+<div id="partsList" class="parts-grid"></div><p id="noParts" class="muted" hidden>No parts match your search.</p>
+</section>
+</main>
+<footer>5 V digital model · Switch inputs use 10 kΩ pull-downs · DIP pin numbers follow top-view orientation</footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
+
+
