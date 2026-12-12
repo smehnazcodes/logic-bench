@@ -1,6 +1,20 @@
-﻿# Logic Bench
+# Logic Bench
 
 Logic Bench is a browser-based circuit simulator and wiring diagram generator. Explore the adder/subtractor, ALU, or controller presets, trace connections, and export diagrams as PNG, SVG, or JSON.
+
+## Screenshots
+
+### Circuit workbench
+
+The 4-bit adder/subtractor preset shows the two breadboards, live signals, and 7-segment display.
+
+![Logic Bench workbench showing the adder circuit, switches, and live 7-segment output](docs/screenshots/workbench.png)
+
+### Parts and pinouts
+
+The searchable parts library includes pin tables for the ICs used in the presets.
+
+![Logic Bench parts library with the CD4511B pinout expanded](docs/screenshots/parts-library.png)
 
 ## Project layout
 
